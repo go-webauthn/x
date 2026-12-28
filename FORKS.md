@@ -28,6 +28,9 @@ commands are upstream paths rather than paths in this repository, so each one mu
 upstream it targets: `decred/dcrd` for `dcrec/secp256k1` and `crypto/blake256`, `golang/go` for `src/encoding/asn1`,
 and `cloudflare/cfssl` for `revoke`.
 
+The exceptions in `.golangci.yml` and `.typos.toml` keep the linters from asking for changes to forked files which would
+make them differ from upstream.
+
 ## Local fixes to the dcrd forks
 
 These are the only changes to the `decred/dcrd` sources beyond the import path rewrites. They are not carried upstream,
@@ -51,7 +54,7 @@ Provides the secp256k1 curve used by the COSE `ES256K` algorithm and `secp256k1`
 
 The `schnorr` subpackage, which implements EC-Schnorr-DCRv0, a signature scheme specific to Decred, is not included as
 it has no WebAuthn use. The commit base covers both this package and its `ecdsa` subpackage. Beyond the local fixes
-listed below, sources are unmodified apart from rewriting `github.com/decred/dcrd/dcrec/secp256k1/v4` to
+listed above, sources are unmodified apart from rewriting `github.com/decred/dcrd/dcrec/secp256k1/v4` to
 `github.com/go-webauthn/x/crypto/secp256k1` and `github.com/decred/dcrd/crypto/blake256` to
 `github.com/go-webauthn/x/crypto/blake256`.
 
@@ -63,13 +66,20 @@ git log --oneline 085eb08c6b1e3aec6a201fd5ac45c64a2daf9144..master -- dcrec/secp
 
 The `ecdsa` test vectors of `crypto/secp256k1` are computed over BLAKE-256 hashes, so upstream depends on this package.
 It is forked in rather than taken as a dependency to keep it out of this module's dependency graph. Beyond the local
-fixes listed below, sources are unmodified apart from rewriting `github.com/decred/dcrd/crypto/blake256` to
+fixes listed above, sources are unmodified apart from rewriting `github.com/decred/dcrd/crypto/blake256` to
 `github.com/go-webauthn/x/crypto/blake256`.
 
 The `internal/compress` and `internal/_asm` subpackages record their own bases above because upstream last modified them
 earlier than the parent. The leading underscore of `internal/_asm` means the Go tool ignores that directory entirely, so
 the nested `go.mod` there and the [avo](https://github.com/mmcloughlin/avo) dependency it pins are never built and form
 no part of this module; it is excluded from Renovate via `ignorePaths` in `.renovaterc` for the same reason.
+
+The version of `golang.org/x/tools` which that module pins does not compile with Go 1.25 or later. The generator still
+works with an older toolchain, and reproduces the committed files:
+
+```bash
+cd crypto/blake256/internal/_asm && GOTOOLCHAIN=go1.24.11 go generate ./...
+```
 
 ```bash
 git log --oneline c32cc6f5cfc72b2b76a38e43d2a702f17e94d248..master -- crypto/blake256
@@ -110,7 +120,7 @@ per file rather than against one directory:
 | `helpers.go`  | `helpers/helpers.go`     | `a8591c3` (2021-09-15)              |
 | `pkcs7.go`    | `crypto/pkcs7/pkcs7.go`  | `6ceae7b` (2017-02-07)              |
 
-`doc.go`, `revoke_legacy.go`, and `revoke_modern.go` have no upstream counterpart. The imported files differ from
+`doc.go`, `crl.go`, `ocsp.go`, and `revoke_test.go` have no upstream counterpart. As imported, the files differed from
 `cfssl` only by the package renames the flattening requires, the removal of the `cfssl/log` dependency and its logging
 calls, and the unqualified references those two changes imply. Local changes made since the import are in this
 repository's history under `revoke/`.
