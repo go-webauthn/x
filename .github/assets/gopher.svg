@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">WebAuthn Low-Level Packages Gopher</title>
+  <desc id="desc">A Go gopher in front of a shield, with a loupe over one eye and a screwdriver in its hand. It holds a hardware security key with an open case, which shows the chip with a passkey on it.</desc>
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1fa58c"/>
+      <stop offset="1" stop-color="#0b4147"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffab3d"/>
+      <stop offset="1" stop-color="#e07a12"/>
+    </linearGradient>
+    <path id="ribbonText" d="M92 451Q256 481 420 451"/>
+    <radialGradient id="glow" cx="0.5" cy="0.38" r="0.5">
+      <stop offset="0" stop-color="#a5ffe4" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#a5ffe4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9be3f2"/>
+      <stop offset="1" stop-color="#5ec4dc"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe07a"/>
+      <stop offset="1" stop-color="#e79a12"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6b57"/>
+      <stop offset="1" stop-color="#c92f2a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- shield -->
+  <path d="M256 24C330 58 400 64 456 64V250C456 370 370 440 256 488C142 440 56 370 56 250V64C112 64 182 58 256 24Z" fill="url(#shield)" stroke="#062a2f" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M256 24C330 58 400 64 456 64V250C456 370 370 440 256 488C142 440 56 370 56 250V64C112 64 182 58 256 24Z" fill="none" stroke="#9ff0da" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="256" cy="210" rx="190" ry="170" fill="url(#glow)"/>
+
+  <g stroke="#16323a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ears -->
+    <circle cx="172" cy="140" r="22" fill="url(#fur)"/>
+    <circle cx="340" cy="140" r="22" fill="url(#fur)"/>
+    <circle cx="172" cy="140" r="10" fill="#4aa9c1" stroke="none"/>
+    <circle cx="340" cy="140" r="10" fill="#4aa9c1" stroke="none"/>
+
+    <!-- body -->
+    <path d="M256 116C336 116 360 170 362 250L366 380C368 430 320 450 256 450C192 450 144 430 146 380L150 250C152 170 176 116 256 116Z" fill="url(#fur)"/>
+
+    <!-- eyes, looking down at the key -->
+    <circle cx="206" cy="194" r="40" fill="#fff"/>
+    <circle cx="306" cy="194" r="40" fill="#fff"/>
+    <circle cx="212" cy="209" r="15" fill="#16323a" stroke="none"/>
+    <circle cx="217" cy="203" r="5" fill="#fff" stroke="none"/>
+
+    <!-- loupe over the right eye, on a strap -->
+    <path d="M161 166Q236 124 280 160" fill="none" stroke-width="15"/>
+    <path d="M161 166Q236 124 280 160" fill="none" stroke="#7a4a2a" stroke-width="7"/>
+    <path d="M340 160L353 169" fill="none" stroke-width="15"/>
+    <path d="M340 160L353 169" fill="none" stroke="#7a4a2a" stroke-width="7"/>
+    <circle cx="306" cy="194" r="46" fill="url(#gold)"/>
+    <circle cx="306" cy="194" r="33" fill="#d9fbff"/>
+    <circle cx="308" cy="203" r="20" fill="#16323a" stroke="none"/>
+    <circle cx="315" cy="195" r="7" fill="#fff" stroke="none"/>
+    <path d="M282 190A25 25 0 0 1 297 171" fill="none" stroke="#fff" stroke-width="6"/>
+
+    <!-- cheeks -->
+    <ellipse cx="178" cy="252" rx="16" ry="9" fill="#ff8fa3" opacity="0.45" stroke="none"/>
+    <ellipse cx="336" cy="256" rx="14" ry="8" fill="#ff8fa3" opacity="0.45" stroke="none"/>
+
+    <!-- snout, teeth, nose -->
+    <path d="M246 262h20v18a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4Z" fill="#fff"/>
+    <path d="M256 264v18" stroke-width="3"/>
+    <ellipse cx="256" cy="252" rx="36" ry="22" fill="#f6d2a2"/>
+    <ellipse cx="256" cy="240" rx="15" ry="10" fill="#3b2a20"/>
+
+    <!-- security key: case, plug, circuit board and chip -->
+    <g transform="rotate(-6 256 358)">
+      <path d="M114 336H70a5 5 0 0 0-5 5V375a5 5 0 0 0 5 5H114Z" fill="#dfe6ee"/>
+      <path d="M74 347H104M74 358H104M74 369H104" stroke="#e79a12" stroke-width="6"/>
+      <rect x="110" y="306" width="258" height="104" rx="24" fill="#29323f"/>
+      <rect x="124" y="319" width="196" height="78" rx="11" fill="#1f9d57"/>
+      <circle cx="344" cy="358" r="12" fill="#0f6a62"/>
+      <g fill="none" stroke="#a8f0b8" stroke-width="4">
+        <path d="M136 340H158L170 346M136 358H176M136 376H158L170 370"/>
+        <path d="M308 340H290L278 346M308 358H272M308 376H290L278 370"/>
+      </g>
+      <g fill="#ffd45e" stroke="none">
+        <circle cx="136" cy="340" r="5"/><circle cx="136" cy="358" r="5"/><circle cx="136" cy="376" r="5"/>
+        <circle cx="308" cy="340" r="5"/><circle cx="308" cy="358" r="5"/><circle cx="308" cy="376" r="5"/>
+      </g>
+      <rect x="180" y="326" width="88" height="64" rx="8" fill="url(#gold)"/>
+      <!-- passkey: a user and a key -->
+      <g fill="#16323a" stroke="none">
+        <circle cx="210" cy="346" r="9.500"/>
+        <path d="M192 377a18 18 0 0 1 36 0Z"/>
+        <path fill-rule="evenodd" d="M245 335a11 11 0 0 1 4 21.200V363L254 368L249 373L252 377L245 383L240 378V356.200A11 11 0 0 1 245 335ZM245 341.500a4 4 0 1 0 0.010 0Z"/>
+      </g>
+    </g>
+
+    <!-- left arm holding the key -->
+    <path d="M164 292C140 306 130 326 138 344" fill="none" stroke="#16323a" stroke-width="32"/>
+    <path d="M164 292C140 306 130 326 138 344" fill="none" stroke="#6fcbe0" stroke-width="22"/>
+    <circle cx="140" cy="346" r="15" fill="#f6d2a2"/>
+
+    <!-- screwdriver -->
+    <g transform="translate(399 196) rotate(16)">
+      <path d="M-6 -44H6V-112L10 -120V-134H-10V-120L-6 -112Z" fill="#dfe6ee"/>
+      <path d="M-13 -52H13V-38H-13Z" fill="url(#gold)"/>
+      <path d="M-18 -26Q-18 -40 0 -40Q18 -40 18 -26V28Q18 44 0 44Q-18 44 -18 28Z" fill="url(#handle)"/>
+      <path d="M-6 -28V30M6 -28V30" stroke="#ffc1b5" stroke-width="4"/>
+    </g>
+
+    <!-- right arm holding the screwdriver -->
+    <path d="M348 298C366 284 378 254 386 226" fill="none" stroke="#16323a" stroke-width="32"/>
+    <path d="M348 298C366 284 378 254 386 226" fill="none" stroke="#6fcbe0" stroke-width="22"/>
+    <circle cx="392" cy="212" r="17" fill="#f6d2a2"/>
+  </g>
+
+  <!-- ribbon -->
+  <g stroke="#6b3503" stroke-width="5" stroke-linejoin="round">
+    <path d="M100 430L52 438L74 462L56 488L116 478Z" fill="#b65f0a"/>
+    <path d="M412 430L460 438L438 462L456 488L396 478Z" fill="#b65f0a"/>
+    <path d="M96 424Q256 454 416 424V470Q256 500 96 470Z" fill="url(#ribbon)"/>
+  </g>
+  <path d="M104 432Q256 461 408 432" fill="none" stroke="#ffe2b8" stroke-width="2" opacity="0.7"/>
+  <text font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1.5" fill="#3f1f02" text-anchor="middle">
+    <textPath href="#ribbonText" startOffset="50%">WebAuthn Internals</textPath>
+  </text>
+
+  <!-- sparkles -->
+  <g fill="#fff3b0">
+    <path d="M482 66l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/>
+    <path d="M330 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+    <path d="M96 150l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#c9fff0"/>
+    <path d="M108 262l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#c9fff0"/>
+  </g>
+</svg>
