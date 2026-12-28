@@ -1,2 +1,6 @@
+# SPDX-FileCopyrightText: 2026 The go-webauthn Authors
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
 # The maintainers team is a code owner for the whole repository.
 *       @go-webauthn/maintainers
