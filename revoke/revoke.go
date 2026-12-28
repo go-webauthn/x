@@ -34,9 +34,9 @@ const (
 )
 
 var (
-	// HTTPClient is an instance of http.Client that will be used for all HTTP requests made by the package level
+	// HTTPClient is an instance of [http.Client] that will be used for all HTTP requests made by the package level
 	// functions, and by a Verifier which does not have its own. Every request is additionally bound by a timeout
-	// applied via the request context, so a client without a timeout such as http.DefaultClient cannot hang a check.
+	// applied via the request context, so a client without a timeout such as [http.DefaultClient] cannot hang a check.
 	HTTPClient = http.DefaultClient
 
 	// HardFail determines whether the failure to check the revocation status of a certificate (i.e. due to network
@@ -87,7 +87,7 @@ type Verifier struct {
 // VerifyCertificate checks that cert is within its validity period, and then checks its revocation status using
 // revocation data which must be authenticated by issuer. The issuer must be the certificate which issued cert taken
 // from a chain the caller has already verified, for example the next element of a chain returned by
-// x509.Certificate.Verify. This is confirmed by checking the signature of cert against issuer, but no trust decision
+// [x509.Certificate.Verify]. This is confirmed by checking the signature of cert against issuer, but no trust decision
 // about issuer itself is made.
 //
 // The results are:
