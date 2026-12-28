@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: 2026 The go-webauthn Authors
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+^.git\/
+^.claude\/
+^.github\/workflows\/.*\.yml
+^.idea\/
+^graphify-out\/
+^.*_test\.go$
+^specs\/
+^test\/fixtures\/
+# The commits of the upstream repositories look like tokens.
+^FORKS\.md$
