@@ -30,9 +30,9 @@ type stateHasher interface {
 // and panic.
 func TestLoadStateRejectsOversizedNbuf(t *testing.T) {
 	variants := []struct {
-		name    string                   // test description
-		newHash func() stateHasher       // creates the hasher under test
-		sum     func(stateHasher) string // finalizes to a hex-encoded checksum
+		name    string                   // test description.
+		newHash func() stateHasher       // creates the hasher under test.
+		sum     func(stateHasher) string // finalizes to a hex-encoded checksum.
 	}{{
 		name:    "BLAKE-256",
 		newHash: func() stateHasher { return NewHasher256() },
@@ -71,6 +71,7 @@ func TestLoadStateRejectsOversizedNbuf(t *testing.T) {
 				t.Fatalf("%s: want ErrMalformedState for a buffered byte count "+
 					"of %d, got %v", variant.name, nbuf, err)
 			}
+
 			if after := variant.sum(victim); after != before {
 				t.Fatalf("%s: the receiver was mutated by a state that was "+
 					"rejected", variant.name)
@@ -82,6 +83,7 @@ func TestLoadStateRejectsOversizedNbuf(t *testing.T) {
 		if err := restored.UnmarshalBinary(good); err != nil {
 			t.Fatalf("%s: valid state rejected: %v", variant.name, err)
 		}
+
 		if variant.sum(restored) != variant.sum(h) {
 			t.Fatalf("%s: valid state did not restore", variant.name)
 		}
@@ -103,10 +105,10 @@ func TestWriteLargeLengthGuard(t *testing.T) {
 	const wrap = 1 << 32
 
 	tests := []struct {
-		name string // test description
-		nbuf uint32 // number of bytes already buffered
-		n    uint64 // number of bytes being written
-		want bool   // expected result
+		name string // test description.
+		nbuf uint32 // number of bytes already buffered.
+		n    uint64 // number of bytes being written.
+		want bool   // expected result.
 	}{{
 		name: "no pending partial block",
 		nbuf: 0,

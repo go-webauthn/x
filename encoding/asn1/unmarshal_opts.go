@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 The go-webauthn Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 package asn1
 
 type unmarshalOpts struct {

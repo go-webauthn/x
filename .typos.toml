@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 The go-webauthn Authors
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+[default]
+locale = "en-us"
+extend-ignore-re = [
+    # reuse annotate flag
+    "--skip-unrecognised",
+    # shell shebang pattern
+    "\\(ba\\|da\\|a\\|k\\|z\\)\\?sh",
+]
+
+[files]
+ignore-hidden = false
+extend-exclude = [".git/", ".claude/", "graphify-out/", "specs/", "test/fixtures/", "go.sum",
+    # Forked code, which keeps the spelling of upstream so that it stays easy to compare.
+    "crypto/", "encoding/asn1/unmarshal.go", "encoding/asn1/unmarshal_test.go", "revoke/err.go",
+]
+
+[default.extend-words]
+# CBOR Object Signing and Encryption
+COSE = "COSE"

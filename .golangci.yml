@@ -1,0 +1,174 @@
+# SPDX-FileCopyrightText: 2026 The go-webauthn Authors
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+---
+version: "2"
+linters:
+  enable:
+    - asciicheck
+    - forbidigo
+    - goconst
+    - gocritic
+    - gocyclo
+    - godoclint
+    - godot
+    - gosec
+    - misspell
+    - nolintlint
+    - prealloc
+    - revive
+    - unconvert
+    - unparam
+    - whitespace
+    - wsl_v5
+  settings:
+    forbidigo:
+      forbid:
+        - pattern: ^print.*$
+          msg: Do not commit print statements.
+        - pattern: ^fmt\.Print.*$
+          pkg: ^fmt$
+          msg: Do not commit print statements.
+      analyze-types: true
+    goconst:
+      min-len: 2
+      min-occurrences: 2
+      ignore-tests: true
+    gocyclo:
+      min-complexity: 15
+    godoclint:
+      enable:
+        - no-unused-link
+        - require-doc
+        - require-pkg-doc
+        - require-stdlib-doclink
+    godot:
+      scope: all
+      exclude:
+        - '^\s*SPDX-'
+    revive:
+      confidence: 0.8
+  exclusions:
+    generated: lax
+    rules:
+      - linters:
+          - godoclint
+        path: _test\.go$
+      # Test fixtures carry example credentials and write raw responses by design.
+      - linters:
+          - gosec
+        path: _test\.go$
+      # Repeating a string is clearer than a constant in the table of a test, and in an example.
+      - linters:
+          - goconst
+        path: (_test\.go$|^examples/)
+      - path: (.+)\.go$
+        text: Error return value of .((os\.)?std(out|err)\..*|.*Close|.*Flush). is not checked
+      - path: (.+)\.go$
+        text: Error return value of .(os\.Remove(All)?|.*printf?|os\.(Un)?Setenv). is not checked
+      - path: (.+)\.go$
+        text: func name will be used as test\.Test.* by other packages, and that stutters; consider calling this
+      - path: (.+)\.go$
+        text: (possible misuse of unsafe.Pointer|should have signature)
+      - path: (.+)\.go$
+        text: ineffective break statement. Did you mean to break out of the outer loop
+      - path: (.+)\.go$
+        text: Use of unsafe calls should be audited
+      - path: (.+)\.go$
+        text: Subprocess launch(ed with variable|ing should be audited)
+      - path: (.+)\.go$
+        text: (G104|G307)
+      - path: (.+)\.go$
+        text: (Expect directory permissions to be 0750 or less|Expect file permissions to be 0600 or less)
+      - path: (.+)\.go$
+        text: Potential file inclusion via variable
+      # Forked code. It keeps the style of upstream, so that it stays easy to compare. FORKS.md has where it is from.
+      # Only fork_test.go of crypto/blake256 is ours.
+      - linters:
+          - goconst
+          - gocritic
+          - gocyclo
+          - godoclint
+          - godot
+          - nolintlint
+          - prealloc
+          - unparam
+          - whitespace
+          - wsl_v5
+        path: ^(crypto/(blake256/[^f]|secp256k1/)|encoding/asn1/(common|(un)?marshal)(_t|\.)|revoke/(err|helpers|pkcs7))
+      # Forked code. Its conversions truncate on purpose, or are of values which upstream has bounded.
+      - linters:
+          - gosec
+        path: ^(crypto|encoding/asn1)/
+        text: G115
+      # A hash never returns an error from its writes, so upstream doesn't check them.
+      - linters:
+          - errcheck
+        path: ^crypto/blake256/hasher
+        text: '[hH]?\.?[wW]rite. is not checked'
+      # The benchmarks of upstream only measure these.
+      - linters:
+          - errcheck
+        path: ^crypto/secp256k1/pubkey_bench_test\.go$
+      # These convert to the types of crypto/ecdsa, which has no other way to do so for this curve.
+      - linters:
+          - staticcheck
+        path: ^crypto/secp256k1/ellipticadaptor\.go$
+        text: 'SA1019: \(crypto/ecdsa\.'
+      # Upstream imports math/rand by two names in this test.
+      - linters:
+          - staticcheck
+        path: ^crypto/secp256k1/curve_test\.go$
+        text: ST1019
+      # The name of a helper of upstream only looks like a print statement.
+      - linters:
+          - forbidigo
+        path: ^encoding/asn1/marshal_test\.go$
+        text: printableStringTest
+      # Forked code. The type of SignedData.Crl is part of the API, and the second struct tag has no effect.
+      - linters:
+          - staticcheck
+        path: ^revoke/pkcs7\.go$
+        text: (QF1002|SA1019|SA5008|ST1005)
+      # The package documentation of pkcs7.go is from upstream, where it is a package of its own.
+      - linters:
+          - godoclint
+        path: ^revoke/doc\.go$
+        text: package has more than one godoc
+      # These are one check after another, in the order which the RFCs have them.
+      - linters:
+          - gocyclo
+        path: ^revoke/(crl|revoke)\.go$
+        text: (verifyCRLScope|\(\*checker\)\.check)
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+      - node_modules
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+formatters:
+  enable:
+    - gci
+    - gofmt
+    - goimports
+  settings:
+    gci:
+      sections:
+        - standard
+        - default
+        - prefix(github.com/go-webauthn)
+        - localmodule
+    goimports:
+      local-prefixes:
+        - github.com/go-webauthn/x
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+      - node_modules
+...

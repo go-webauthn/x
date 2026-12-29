@@ -1,0 +1,63 @@
+# SPDX-FileCopyrightText: 2026 The go-webauthn Authors
+#
+# SPDX-License-Identifier: BSD-3-Clause
+
+version = 1
+
+SPDX-PackageName = "go-webauthn/x"
+SPDX-PackageSupplier = "The go-webauthn Authors"
+SPDX-PackageDownloadLocation = "https://github.com/go-webauthn/x"
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+
+[[annotations]]
+path = [".github/assets/**", ".renovaterc", "go.mod", "go.sum"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2023 The go-webauthn Authors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# The forks are annotated here, so that their files stay easy to compare with upstream. Each file which has a notice of
+# its own keeps it. FORKS.md has where each of them is from.
+
+[[annotations]]
+path = "crypto/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+	"2013-2017 The btcsuite developers",
+	"2015-2026 The Decred developers",
+	"2017 The Lightning Network Developers",
+	"2026 The go-webauthn Authors",
+]
+SPDX-License-Identifier = "ISC"
+
+[[annotations]]
+path = "crypto/blake256/fork_test.go"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 The go-webauthn Authors"
+SPDX-License-Identifier = "ISC"
+
+[[annotations]]
+path = [
+	"encoding/asn1/common.go",
+	"encoding/asn1/marshal.go",
+	"encoding/asn1/marshal_test.go",
+	"encoding/asn1/unmarshal.go",
+	"encoding/asn1/unmarshal_test.go",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+	"2009 The Go Authors",
+	"2026 The go-webauthn Authors",
+]
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = "revoke/**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+	"2014 CloudFlare Inc.",
+	"2023 The go-webauthn Authors",
+]
+SPDX-License-Identifier = "BSD-2-Clause"

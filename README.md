@@ -1,118 +1,145 @@
-# github.com/go-webauthn/x
+<!--
+SPDX-FileCopyrightText: 2026 The go-webauthn Authors
 
-Low level packages for [github.com/go-webauthn/webauthn](https://github.com/go-webauthn/webauthn).
+SPDX-License-Identifier: BSD-3-Clause
+-->
 
-## Forked Packages
+# Low-Level Packages for WebAuthn (go-webauthn/x)
 
-Every package in this repository is a fork of an upstream source, carried in-tree rather than taken as a dependency.
-This document is the single record of where each one came from, so that outstanding upstream fixes can be found by
-diffing the recorded commit against the upstream branch.
+<p align="center">
+  <a href="https://pkg.go.dev/github.com/go-webauthn/x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/go-reference-blue.svg?logo=go&logoColor=%2300add8&mode=dark&size=sm&variant=outline"><img alt="Go Reference" src="https://shieldcn.dev/badge/go-reference-blue.svg?logo=go&logoColor=%2300add8&mode=light&size=sm&variant=outline"></picture></a>
+  <a href="https://github.com/go-webauthn/x/actions/workflows/go.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Factions%2Fworkflow%2Fstatus%2Fgo-webauthn%2Fx%2Fgo.yml.json%3Fbranch%3Dmaster&query=%24.message&label=build&logo=githubactions&logoColor=%232088ff&mode=dark&size=sm&variant=outline"><img alt="Build" src="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Factions%2Fworkflow%2Fstatus%2Fgo-webauthn%2Fx%2Fgo.yml.json%3Fbranch%3Dmaster&query=%24.message&label=build&logo=githubactions&logoColor=%232088ff&mode=light&size=sm&variant=outline"></picture></a>
+  <a href="https://github.com/go-webauthn/x/tags"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Fv%2Ftag%2Fgo-webauthn%2Fx.json%3Fsort%3Dsemver&query=%24.message&label=tag&logo=github&logoColor=%23181717&mode=dark&size=sm&variant=outline"><img alt="GitHub Tag" src="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Fv%2Ftag%2Fgo-webauthn%2Fx.json%3Fsort%3Dsemver&query=%24.message&label=tag&logo=github&logoColor=%23181717&mode=light&size=sm&variant=outline"></picture></a>
+  <a href="https://github.com/go-webauthn/x/blob/master/go.mod"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Fgo-mod%2Fgo-version%2Fgo-webauthn%2Fx.json&query=%24.message&label=go&logo=go&logoColor=%2300add8&mode=dark&size=sm&variant=outline"><img alt="Go Version" src="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fgithub%2Fgo-mod%2Fgo-version%2Fgo-webauthn%2Fx.json&query=%24.message&label=go&logo=go&logoColor=%2300add8&mode=light&size=sm&variant=outline"></picture></a>
+  <a href="https://codecov.io/gh/go-webauthn/x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fcodecov%2Fc%2Fgithub%2Fgo-webauthn%2Fx.json&query=%24.message&label=coverage&logo=codecov&logoColor=%23f01f7a&mode=dark&size=sm&variant=outline"><img alt="Codecov" src="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fcodecov%2Fc%2Fgithub%2Fgo-webauthn%2Fx.json&query=%24.message&label=coverage&logo=codecov&logoColor=%23f01f7a&mode=light&size=sm&variant=outline"></picture></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/go-webauthn/x"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fossf-scorecard%2Fgithub.com%2Fgo-webauthn%2Fx.json&query=%24.message&label=openssf%20scorecard&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMzAgMjMwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0xMTgsMiAxMzIsMiAxNDUsNyAxNTYsMTcgMTYzLDM0IDE2MSw1MiAxNDUsNzcgMTM0LDEwNCAxMjksMTIzIDEzNCwxMjUgMTQ2LDEzOSAxNTksMTQxIDE2MywxMzYgMTY2LDEzNiAxODEsMTQ4IDE5NCwxNTMgMjEyLDE1MyAyMTYsMTUxIDIyMSwxNTMgMjI3LDE4NyAyMjUsMjI5IDI3LDIyOSAyNywyMjQgMzUsMjE2IDI0LDE5NCAyNCwxODUgMjcsMTc5IDU0LDE1MCA3MCwxMzkgODMsMTM0IDg2LDEyNSA5OCwxMTggMTAyLDEwNyAxMjAsNzggMTEyLDc1IDg2LDgyIDYxLDgyIDU2LDc4IDU2LDc1IDYzLDY2IDg4LDQ0IDg4LDMxIDk1LDE2IDEwNSw3IDExOCwyWiIvPjwvc3ZnPg%3D%3D&logoColor=%230f3b63&mode=dark&size=sm&variant=outline"><img alt="OpenSSF Scorecard" src="https://shieldcn.dev/badge/dynamic/json.svg?url=https%3A%2F%2Fimg.shields.io%2Fossf-scorecard%2Fgithub.com%2Fgo-webauthn%2Fx.json&query=%24.message&label=openssf%20scorecard&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMzAgMjMwIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0xMTgsMiAxMzIsMiAxNDUsNyAxNTYsMTcgMTYzLDM0IDE2MSw1MiAxNDUsNzcgMTM0LDEwNCAxMjksMTIzIDEzNCwxMjUgMTQ2LDEzOSAxNTksMTQxIDE2MywxMzYgMTY2LDEzNiAxODEsMTQ4IDE5NCwxNTMgMjEyLDE1MyAyMTYsMTUxIDIyMSwxNTMgMjI3LDE4NyAyMjUsMjI5IDI3LDIyOSAyNywyMjQgMzUsMjE2IDI0LDE5NCAyNCwxODUgMjcsMTc5IDU0LDE1MCA3MCwxMzkgODMsMTM0IDg2LDEyNSA5OCwxMTggMTAyLDEwNyAxMjAsNzggMTEyLDc1IDg2LDgyIDYxLDgyIDU2LDc4IDU2LDc1IDYzLDY2IDg4LDQ0IDg4LDMxIDk1LDE2IDEwNSw3IDExOCwyWiIvPjwvc3ZnPg%3D%3D&logoColor=%230f3b63&mode=light&size=sm&variant=outline"></picture></a>
+  <a href="https://github.com/go-webauthn/x/blob/master/LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/github/go-webauthn/x/license.svg?logo=opensourceinitiative&logoColor=%233da639&mode=dark&size=sm&variant=outline"><img alt="License" src="https://shieldcn.dev/github/go-webauthn/x/license.svg?logo=opensourceinitiative&logoColor=%233da639&mode=light&size=sm&variant=outline"></picture></a>
+</p>
 
-| Package                                                                | Upstream                                                                          | Commit base                                | Local changes              |
-|------------------------------------------------------------------------|-----------------------------------------------------------------------------------|--------------------------------------------|----------------------------|
-| [crypto/blake256](crypto/blake256)                                     | [decred/dcrd](https://github.com/decred/dcrd) `crypto/blake256`                   | `c32cc6f5cfc72b2b76a38e43d2a702f17e94d248` | Import path rewrite; fixes |
-| [crypto/blake256/internal/compress](crypto/blake256/internal/compress) | [decred/dcrd](https://github.com/decred/dcrd) `crypto/blake256/internal/compress` | `d11d77828cd7ffb4e90b41f95bbf188f7d180e4a` | Fixes                      |
-| [crypto/blake256/internal/_asm](crypto/blake256/internal/_asm)         | [decred/dcrd](https://github.com/decred/dcrd) `crypto/blake256/internal/_asm`     | `0d2e94857b109d8bcf1056b3d5061ca90f0f8b94` | Module path rewrite only   |
-| [crypto/secp256k1](crypto/secp256k1)                                   | [decred/dcrd](https://github.com/decred/dcrd) `dcrec/secp256k1`                   | `085eb08c6b1e3aec6a201fd5ac45c64a2daf9144` | Import path rewrite; fixes |
-| [crypto/secp256k1/ecdsa](crypto/secp256k1/ecdsa)                       | [decred/dcrd](https://github.com/decred/dcrd) `dcrec/secp256k1/ecdsa`             | `085eb08c6b1e3aec6a201fd5ac45c64a2daf9144` | Import path rewrite only   |
-| [encoding/asn1](encoding/asn1)                                         | [golang/go](https://github.com/golang/go) `src/encoding/asn1`                     | `6a6d115f9a7422b2fa081ba6f567eefb4a099462` | Substantial                |
-| [revoke](revoke)                                                       | [cloudflare/cfssl](https://github.com/cloudflare/cfssl)                           | `e6502bb7ffe4ee576227c9123a101deda248884c` | Substantial                |
+<p align="center">
+  <img src=".github/assets/gopher.svg" alt="A Go gopher in front of a shield, with a loupe over one eye and a screwdriver in its hand. It holds a hardware security key with an open case, which shows the chip with a passkey on it" width="280">
+</p>
 
-Each commit base is the most recent upstream commit to touch that path as of the fork, so a base older than the fork
-itself simply means upstream had not modified those files since.
+The low-level packages of [go-webauthn/webauthn](https://github.com/go-webauthn/webauthn), a Go library for
+[Web Authentication](https://www.w3.org/TR/webauthn-3/) and passkeys. They encode and decode ASN.1, check whether an
+X.509 certificate is revoked, and have the secp256k1 curve, which the COSE algorithm `ES256K` uses. For passkeys in an
+application, use that library instead.
 
-Each section below ends with the `git log` command that lists the upstream changes since that base. The paths in those
-commands are upstream paths rather than paths in this repository, so each one must be run from a checkout of the
-upstream it targets: `decred/dcrd` for `dcrec/secp256k1` and `crypto/blake256`, `golang/go` for `src/encoding/asn1`,
-and `cloudflare/cfssl` for `revoke`.
+Every package is a fork of an upstream source, with changes of ours. [FORKS.md](FORKS.md) has where each is from. The
+module depends on `golang.org/x/crypto`, and on testify in its tests.
 
-### Local fixes to the dcrd forks
+## Installation
 
-These are the only changes to the `decred/dcrd` sources beyond the import path rewrites. They are not carried upstream,
-so they must be reapplied on a resync. `crypto/blake256/fork_test.go` has no upstream counterpart and covers the first
-two.
-
-| Location                                  | Change                                                                                                                                                                                                                                                                                                                    |
-|-------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `blake256/hasher.go` `write`              | Compute the partial block guard in 64-bit arithmetic. A single write of 4 GiB truncated to `uint32`, skipped the pending block, and produced a wrong hash. The guard is extracted to `needsPartialBlockFlush` so it can be tested without a 4 GiB write.                                                                  |
-| `blake256/hasher.go` `loadState`          | Reject a serialized state whose buffered byte count is not less than `BlockSize`, and decode into a local value so a rejected state cannot partially overwrite the receiver. Previously such a state panicked on the next write.                                                                                          |
-| `blake256/internal/compress`              | Enforce the documented minimum message length in both `Blocks` implementations. The `amd64` assembly does not bounds check, so only the pure Go path panicked as documented. `blocksGeneric` itself returns without touching the chain value, so its comment now says the exported `Blocks` is what enforces the minimum. |
-| `blake256/internal/compress` test vectors | Add two salted `blockVecs` entries derived from the salted vectors in `hasher_test.go`. Without them no salt reaches the SSE2, SSE4.1, or AVX compression paths, since `TestBlocksAMD64` is the only test that forces each variant.                                                                                       |
-| `blake256/internal/compress/cpu_amd64.s`  | Declare `supportsCPUID` as `$8-1` rather than `$8-4`; a `bool` result is one byte, and `go vet` rejects the mismatch on `amd64`.                                                                                                                                                                                          |
-| `secp256k1/doc.go`                        | Drop the references to the excluded `schnorr` subpackage and to per-package `README.md` files, neither of which exist in this fork.                                                                                                                                                                                       |
-| `secp256k1/pubkey.go`                     | Document the hybrid format bytes as `0x06`/`0x07` to match `PubKeyFormatHybridEven` and `PubKeyFormatHybridOdd`; the comment said `0x05`/`0x06`.                                                                                                                                                                          |
-| `secp256k1/error.go`                      | Spell the curve `secp256k1` in the `Error` doc comment.                                                                                                                                                                                                                                                                   |
-
-### crypto/secp256k1
-
-Provides the secp256k1 curve used by the COSE `ES256K` algorithm and `secp256k1` elliptic curve identifiers.
-
-The `schnorr` subpackage, which implements EC-Schnorr-DCRv0, a signature scheme specific to Decred, is not included as
-it has no WebAuthn use. The commit base covers both this package and its `ecdsa` subpackage. Beyond the local fixes
-listed below, sources are unmodified apart from rewriting `github.com/decred/dcrd/dcrec/secp256k1/v4` to
-`github.com/go-webauthn/x/crypto/secp256k1` and `github.com/decred/dcrd/crypto/blake256` to
-`github.com/go-webauthn/x/crypto/blake256`.
-
-```bash
-git log --oneline 085eb08c6b1e3aec6a201fd5ac45c64a2daf9144..master -- dcrec/secp256k1
+```shell
+go get github.com/go-webauthn/x
 ```
 
-### crypto/blake256
+Until version 1.0.0, a new minor version can break your code.
 
-The `ecdsa` test vectors of `crypto/secp256k1` are computed over BLAKE-256 hashes, so upstream depends on this package.
-It is forked in rather than taken as a dependency to keep it out of this module's dependency graph. Beyond the local
-fixes listed below, sources are unmodified apart from rewriting `github.com/decred/dcrd/crypto/blake256` to
-`github.com/go-webauthn/x/crypto/blake256`.
+## Usage
 
-The `internal/compress` and `internal/_asm` subpackages record their own bases above because upstream last modified them
-earlier than the parent. The leading underscore of `internal/_asm` means the Go tool ignores that directory entirely, so
-the nested `go.mod` there and the [avo](https://github.com/mmcloughlin/avo) dependency it pins are never built and form
-no part of this module; it is excluded from Renovate via `ignorePaths` in `.renovaterc` for the same reason.
+### Revocation
 
-```bash
-git log --oneline c32cc6f5cfc72b2b76a38e43d2a702f17e94d248..master -- crypto/blake256
+```go
+verifier := &revoke.Verifier{HardFail: true}
+
+revoked, ok, err := verifier.VerifyCertificate(ctx, cert, issuer)
 ```
 
-### encoding/asn1
+`issuer` is the certificate which issued `cert`, from a chain which you have already verified. When `ok` is false the
+status isn't known, and `err` says why.
 
-Unlike the `crypto` forks, this one diverges from upstream throughout rather than only in its import paths, so upstream
-changes cannot be applied wholesale:
+### ASN.1
 
-- `asn1.go` is renamed to `unmarshal.go` and `asn1_test.go` to `unmarshal_test.go`.
-- `common.go`, `marshal.go`, and `unmarshal.go` each carry local modifications threading the marshalling and
-  unmarshalling options through the encoder and decoder.
-- `ecdsa.go`, `ecdsa_test.go`, `marshal_opts.go`, and `unmarshal_opts.go` have no upstream counterpart.
+The API is that of `encoding/asn1` in the standard library, with options:
 
-```bash
-git log --oneline 6a6d115f9a7422b2fa081ba6f567eefb4a099462..master -- src/encoding/asn1
+```go
+rest, err := asn1.Unmarshal(data, &value, asn1.WithUnmarshalAllowBERIntegers(true))
 ```
 
-### revoke
+Some authenticators encode the integers of an ECDSA signature in a way that DER does not allow. This makes DER of it:
 
-This package reached the repository in two hops, neither of which recorded the commit of the source it was taken from.
-Both source commits below were therefore reconstructed after the fact:
-
-1. [github.com/go-webauthn/revoke](https://github.com/go-webauthn/revoke) (now archived) took a snapshot of
-   `cloudflare/cfssl` in its initial commit `1edcf14` on 2022-04-04. The newest `cfssl` commit on `master` at that point
-   was `e6502bb7ffe4ee576227c9123a101deda248884c` (2022-01-19), which is therefore the upstream base.
-2. This repository imported `go-webauthn/revoke` at `dea760d7e233a1a959f1dc5e43f18fd3cd3607e1` (2023-02-09) in commit
-   `9ec0dbc` on 2023-02-15, the only difference being the doc comment reformatting `gofmt` applied in Go 1.19.
-
-The fork flattens four separate `cfssl` packages into the single `revoke` package, so upstream changes must be traced
-per file rather than against one directory:
-
-| File          | Upstream path            | Last upstream change as of the base |
-|---------------|--------------------------|-------------------------------------|
-| `revoke.go`   | `revoke/revoke.go`       | `f247e5b` (2021-02-08)              |
-| `err.go`      | `errors/error.go`        | `d0cbfb5` (2018-03-22)              |
-| `helpers.go`  | `helpers/helpers.go`     | `a8591c3` (2021-09-15)              |
-| `pkcs7.go`    | `crypto/pkcs7/pkcs7.go`  | `6ceae7b` (2017-02-07)              |
-
-`doc.go`, `revoke_legacy.go`, and `revoke_modern.go` have no upstream counterpart. The imported files differ from
-`cfssl` only by the package renames the flattening requires, the removal of the `cfssl/log` dependency and its logging
-calls, and the unqualified references those two changes imply. Local changes made since the import are in this
-repository's history under `revoke/`.
-
-```bash
-git log --oneline e6502bb7ffe4ee576227c9123a101deda248884c..master -- revoke errors/error.go helpers/helpers.go crypto/pkcs7
+```go
+der, err := asn1.NormalizeECDSASignature(sig)
 ```
+
+### secp256k1
+
+```go
+key, err := secp256k1.ParsePubKey(publicKey)
+
+signature, err := ecdsa.ParseDERSignature(der)
+
+valid := signature.Verify(hash, key)
+```
+
+## Documentation
+
+The official documentation of this library is its
+[Go package documentation](https://pkg.go.dev/github.com/go-webauthn/x). This README is only an overview.
+
+| Subject                                                                    | Package                                                                                        |
+| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Encoding and decoding ASN.1, with options which the standard library lacks | [`encoding/asn1`](https://pkg.go.dev/github.com/go-webauthn/x/encoding/asn1)                   |
+| The revocation status of X.509 certificates, by CRL and OCSP               | [`revoke`](https://pkg.go.dev/github.com/go-webauthn/x/revoke)                                 |
+| Keys and operations of the secp256k1 curve                                 | [`crypto/secp256k1`](https://pkg.go.dev/github.com/go-webauthn/x/crypto/secp256k1)             |
+| ECDSA signatures with the secp256k1 curve                                  | [`crypto/secp256k1/ecdsa`](https://pkg.go.dev/github.com/go-webauthn/x/crypto/secp256k1/ecdsa) |
+| The BLAKE-256 and BLAKE-224 hashes                                         | [`crypto/blake256`](https://pkg.go.dev/github.com/go-webauthn/x/crypto/blake256)               |
+
+[FORKS.md](FORKS.md) has the upstream source and commit of each package, our changes to it, and how to find newer
+upstream changes.
+
+## Security
+
+- `revoke` treats a certificate whose status can't be determined as not revoked, unless `HardFail` is set. Check `ok`.
+- `revoke` requests the URLs which a certificate names. Verify its chain first.
+- `asn1.NormalizeECDSASignature` lets different bytes verify as the same signature. Do not use it where the encoding of
+  a signature matters, such as when it identifies something.
+
+## Go Version Support Policy
+
+This library officially supports only the versions of go listed below. Other versions of go are not supported and are
+not tested. This rule applies at the time of a published release.
+
+- go 1.27
+- go 1.26
+
+This library is intended to be used with [Go Toolchains](https://go.dev/doc/toolchain) as indicated by the `toolchain`
+directive in the `go.mod`. Go's own [compatibility promise](https://go.dev/doc/go1compat) usually makes upgrading the
+toolchain painless.
+
+This library handles a critical element of security in dependent projects, so we prefer security over backwards
+compatibility wherever the two conflict.
+
+## Feature Support
+
+Legend: ✅ supported, 🟡 partially supported, ❌ not supported.
+
+| Specification                                                                                     | Status | Notes                                                                                   |
+| ------------------------------------------------------------------------------------------------- | :----: | --------------------------------------------------------------------------------------- |
+| [X.690: Distinguished Encoding Rules (DER)](https://www.itu.int/rec/T-REC-X.690)                  |   🟡   | BER is not supported, apart from an option for integers which are not minimally encoded |
+| [RFC 5280: Certificate Revocation Lists](https://datatracker.ietf.org/doc/html/rfc5280#section-5) |   🟡   | No delta or indirect CRLs. Only distribution points with HTTP or HTTPS                  |
+| [RFC 6960: Online Certificate Status Protocol](https://datatracker.ietf.org/doc/html/rfc6960)     |   🟡   | No nonces. Only responders with HTTP or HTTPS                                           |
+| [SEC 2: secp256k1](https://www.secg.org/sec2-v2.pdf)                                              |   ✅   | Only this curve                                                                         |
+| [RFC 6979: Deterministic ECDSA](https://datatracker.ietf.org/doc/html/rfc6979)                    |   ✅   | For signatures with secp256k1                                                           |
+
+## Development
+
+- `scripts/lint.sh` runs the linters.
+- `go test ./...` runs the tests. With `-tags purego`, they run without the assembly for amd64.
+- Keep forked files easy to compare with upstream, and record each change to them in [FORKS.md](FORKS.md).
+
+## License
+
+[BSD-3-Clause](LICENSE)
+
+The forks keep the license of their upstream source:
+
+- [crypto/blake256](crypto/blake256/LICENSE) and [crypto/secp256k1](crypto/secp256k1/LICENSE) are under the ISC License.
+- [encoding/asn1](encoding/asn1/LICENSE) is under the BSD-3-Clause license of the Go Authors.
+- [revoke](revoke/LICENSE) is under the BSD-2-Clause license of CloudFlare.
+
+## Thanks
+
+The mascot is based on the Go gopher, designed by [Renée French](https://reneefrench.blogspot.com/) and licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

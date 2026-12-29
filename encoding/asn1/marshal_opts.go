@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 The go-webauthn Authors
+//
+// SPDX-License-Identifier: BSD-3-Clause
+
 package asn1
 
 type marshalOpts struct {
@@ -5,7 +9,7 @@ type marshalOpts struct {
 	sliceAllowStrings  bool
 }
 
-// MarshalOpt describes a functional option for marshalling.
+// MarshalOpt describes a functional option for marshaling.
 type MarshalOpt func(opts *marshalOpts)
 
 // WithMarshalSlicePreserveTypes preserves the type values from the field parameters when marshaling slices. This is an
